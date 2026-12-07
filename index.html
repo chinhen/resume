@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maung Chin Hen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: polished, professional personal portfolio, light and friendly.
+   IDEA: a classic one-page portfolio (home, about, resume, services, projects, skills, achievements, FAQ, contact).
+   PICTURE: round portrait in a gradient ring, floating gently.
+   COLOUR and TYPE: light ground #f6f8fc, cyan→violet gradient accents, each card tinted in its own soft colour; Poppins.
+   LAYOUT: centred section heads with gradient bar, alternating band colours, cards in grids, two-column timelines. */
+:root{color-scheme:light;--accent:#0aa5d8;--accent2:#7c6cf2;--bg:#f6f8fc;--bg2:#eef2f9;--card:#fff;--text:#0f172a;--muted:#475569;--border:rgba(15,23,42,.09);--shadow:0 10px 30px rgba(15,23,42,.07);--radius:18px}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+.container{width:min(1140px,92%);margin:auto}
+.grad{background:linear-gradient(90deg,var(--accent),#2563eb 50%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:50px;font:600 15px Poppins,sans-serif;cursor:pointer;border:2px solid transparent;transition:.3s}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 24px rgba(10,165,216,.28)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(124,108,242,.35)}
+.btn-outline{border-color:var(--accent);color:var(--accent);background:transparent}
+.btn-outline:hover{background:var(--accent);color:#fff}
+section{padding:96px 0}
+section:nth-of-type(even){background:var(--bg2)}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-head h2{font-size:clamp(30px,4vw,42px);font-weight:700;line-height:1.15}
+.sec-head p{color:var(--muted);margin-top:8px}
+.sec-head .bar{width:70px;height:4px;border-radius:4px;margin:14px auto 0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+/* tinted cards: every card takes its own soft colour --c */
+.tint{--c:var(--accent);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 11%,#fff),#fff 62%);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .35s,box-shadow .35s,border-color .35s}
+.tint:hover{transform:translateY(-6px);box-shadow:0 18px 40px color-mix(in srgb,var(--c) 22%,transparent);border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));color:#fff;flex:none;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 30%,transparent)}
+.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:100;transition:.3s}
+header.scrolled{background:rgba(246,248,252,.88);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(15,23,42,.08)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{font-size:26px;font-weight:800}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+.nav-links a{font-weight:500;font-size:15px;color:var(--muted);transition:.2s;position:relative;padding:8px 0}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}.burger span::before{top:-6px}.burger span::after{top:6px}
+@media(max-width:960px){
+ .burger{display:grid}
+ .nav-links{position:fixed;top:72px;right:0;left:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--border);max-height:0;overflow:hidden;transition:max-height .35s;box-shadow:0 20px 30px rgba(15,23,42,.08)}
+ .nav-links.open{max-height:560px}
+ .nav-links li{width:100%;text-align:center}
+ .nav-links a{display:block;padding:14px}
+ .nav-links a.active::after{display:none}
+}
+
+/* HERO */
+#home{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden;background:var(--bg)!important}
+#home::before,#home::after{content:"";position:absolute;width:480px;height:480px;border-radius:50%;filter:blur(110px);opacity:.3;z-index:0}
+#home::before{background:var(--accent);top:-140px;left:-140px}
+#home::after{background:var(--accent2);bottom:-180px;right:-140px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:48px;align-items:center;position:relative;z-index:1}
+.hello{color:var(--accent);font-weight:600;font-size:18px}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.1;font-weight:800;margin:6px 0 10px}
+.hero h3{font-size:clamp(19px,2.4vw,25px);font-weight:600;min-height:1.6em}
+.hero h3 span{border-right:3px solid var(--accent);padding-right:4px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.hero p.tag{color:var(--muted);margin:14px 0 28px;max-width:580px;font-size:16px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
+.socials{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.socials a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);background:#fff;transition:.3s;box-shadow:var(--shadow)}
+.socials a:hover{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;transform:translateY(-4px)}
+.socials svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.stat{padding:14px 16px;flex:1 1 120px;max-width:170px;border-bottom:4px solid var(--c)!important}
+.stat b{font-size:28px;display:block;line-height:1.2;color:var(--c);font-weight:700}
+.stat span{font-size:13px;color:var(--muted);line-height:1.4;display:block}
+.hero-img{justify-self:center;align-self:start;margin-top:20px}
+.avatar{width:clamp(230px,28vw,340px);aspect-ratio:1;border-radius:50%;padding:7px;background:linear-gradient(135deg,var(--accent),#2563eb,var(--accent2));animation:float 5s ease-in-out infinite;box-shadow:0 30px 60px rgba(124,108,242,.25)}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 16%;border:6px solid #fff;background:#e5eaf2}
+@keyframes float{50%{transform:translateY(-14px)}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero-img{order:-1;margin-top:0}.hero p.tag{margin-inline:auto}.hero-btns,.socials,.stats{justify-content:center}#home{min-height:0}}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.about p{color:var(--muted);margin-bottom:16px}
+.info-list{display:grid;gap:10px;margin:20px 0}
+.info-list div{display:flex;gap:12px;align-items:center}
+.info-list svg{width:18px;height:18px;color:var(--accent);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 14px;border-radius:50px;font-size:13px;font-weight:500;background:color-mix(in srgb,var(--c,var(--accent)) 10%,#fff);color:color-mix(in srgb,var(--c,var(--accent)) 80%,#000);border:1px solid color-mix(in srgb,var(--c,var(--accent)) 28%,#fff);transition:.2s}
+.chip:hover{background:var(--c,var(--accent));color:#fff}
+.col-title{font-size:21px;font-weight:600;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.col-title i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.col-title svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skill{margin-bottom:20px}
+.skill .top{display:flex;justify-content:space-between;font-weight:500;font-size:15px;margin-bottom:6px}
+.skill .top small{color:var(--muted);font-size:13px;font-weight:400}
+.skill .track{height:10px;border-radius:10px;background:rgba(15,23,42,.07);overflow:hidden}
+.skill .fill{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 50%,var(--accent2)));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+
+/* TIMELINE */
+.two-col{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px}
+.timeline{border-left:2px solid rgba(15,23,42,.1);padding-left:28px}
+.t-item{position:relative;padding:22px;margin-bottom:22px}
+.t-item::before{content:"";position:absolute;left:-38px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent)}
+.t-item:hover{transform:translateX(6px)}
+.period{display:inline-block;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--c) 80%,#000);background:color-mix(in srgb,var(--c) 13%,#fff);padding:3px 12px;border-radius:50px;margin-bottom:8px}
+.now .period{background:var(--c);color:#fff}
+.t-item h4{font-size:18px;line-height:1.3}
+.t-item .sub{color:var(--muted);font-size:14px;margin-bottom:8px}
+.t-item ul{padding-left:18px;color:var(--muted);font-size:14.5px}
+.t-item li{margin-bottom:5px}.t-item li::marker{color:var(--c)}
+.t-item li.x{display:none}.t-item.open li.x{display:list-item}
+.more{background:none;border:0;min-height:36px;font:600 14px Poppins,sans-serif;color:color-mix(in srgb,var(--c) 80%,#000);cursor:pointer;margin-top:4px}
+.more:hover{text-decoration:underline}
+.res{font-weight:600;font-size:14px}
+@media(max-width:900px){.two-col{grid-template-columns:minmax(0,1fr)}}
+
+/* GRID CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.card{padding:28px}
+.card .ic{margin-bottom:18px}
+.card h4{font-size:18px;margin-bottom:8px;line-height:1.35}
+.card p{color:var(--muted);font-size:14.5px}
+
+/* PROJECTS */
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.filters button{min-height:42px;padding:0 20px;border-radius:50px;border:1px solid var(--border);background:#fff;color:var(--text);cursor:pointer;font:500 14px Poppins,sans-serif;transition:.25s}
+.filters button.active,.filters button:hover{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.proj{overflow:hidden;display:flex;flex-direction:column}
+.proj .thumb{aspect-ratio:16/8;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--c) 32%,#fff),color-mix(in srgb,var(--accent2) 22%,#fff))}
+.proj .thumb svg.big{width:76px;height:76px;fill:none;stroke:color-mix(in srgb,var(--c) 85%,#000);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s}
+.proj:hover .thumb svg.big{transform:scale(1.12) rotate(-4deg)}
+.proj .thumb .yr{position:absolute;right:14px;top:12px;font-weight:700;font-size:13px;background:#fff;color:var(--c);padding:3px 12px;border-radius:50px}
+.proj .body{padding:22px;display:flex;flex-direction:column;flex:1}
+.proj .cat{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--c) 85%,#000)}
+.proj h4{font-size:18px;margin:4px 0 6px}
+.proj .tools{font-size:13px;color:var(--muted);margin-bottom:8px}.proj .tools b{color:var(--text)}
+.proj p{color:var(--muted);font-size:14.5px}
+.proj ul{margin-top:10px;padding-left:18px;color:var(--muted);font-size:14px}.proj li::marker{color:var(--c)}
+
+/* SKILLS */
+.skill-group h4{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.skill-group h4 .ic{width:40px;height:40px;border-radius:12px;margin:0}
+.skill-group h4 .ic svg{width:20px;height:20px}
+.skill-group p{margin-top:12px;font-size:13.5px}
+
+/* ACHIEVE */
+.list-card{display:flex;align-items:flex-start;gap:16px;padding:20px}
+.list-card .ic{width:52px;height:52px;margin:0}
+.list-card .ic svg{width:24px;height:24px}
+.list-card h4{font-size:16px;margin:0 0 2px;line-height:1.35}
+.list-card small{color:var(--muted);font-size:13px;display:block}
+.list-card p{font-size:13px;color:var(--muted);margin-top:6px}
+.stack{display:grid;gap:16px}
+
+/* FAQ */
+.faq{max-width:820px;margin:auto}
+.faq-item{margin-bottom:14px;overflow:hidden}
+.faq-item:hover{transform:none}
+.faq-q{width:100%;text-align:left;padding:18px 22px;background:none;border:0;color:var(--text);font:600 16px Poppins,sans-serif;cursor:pointer;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+.faq-q span:last-child{color:var(--c);transition:.3s;font-size:22px;line-height:1}
+.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s,padding .35s;color:var(--muted);padding:0 22px}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:18px}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px}
+.c-info{display:grid;gap:16px;align-content:start}
+.c-info .card{display:flex;gap:16px;align-items:center;padding:20px}
+.c-info .ic{margin:0;width:52px;height:52px}
+.c-info .ic svg{width:22px;height:22px}
+.c-info small{color:var(--muted);display:block;font-size:13px}
+.c-info b{font-weight:500;overflow-wrap:anywhere;display:block}
+form.card{padding:28px}
+form .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+form label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:6px}
+form input,form textarea{width:100%;padding:13px 16px;border-radius:12px;border:1px solid rgba(15,23,42,.12);background:#fff;color:var(--text);font:16px Poppins,sans-serif;margin-bottom:16px;outline:none;transition:.2s}
+form input:focus,form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(10,165,216,.12)}
+form textarea{min-height:140px;resize:vertical}
+.form-msg{margin-top:14px;font-size:14px;color:var(--muted)}
+.form-msg a{color:var(--accent);text-decoration:underline}
+@media(max-width:900px){.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){form .row{grid-template-columns:minmax(0,1fr);gap:0}section{padding:72px 0}}
+
+/* FOOTER */
+footer{padding:36px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:14px;background:#fff}
+footer .socials{justify-content:center;margin:0 0 14px}
+#toTop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:90;box-shadow:0 10px 24px rgba(124,108,242,.35)}
+#toTop.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+.reveal.in.tint{transition:opacity .8s,transform .35s,box-shadow .35s,border-color .35s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="header"><div class="container"><nav>
+ <a href="#home" class="logo grad">Maung Chin Hen</a>
+ <ul class="nav-links" id="navLinks">
+  <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#experience">Resume</a></li><li><a href="#services">What I Do</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#contact">Contact</a></li>
+ </ul>
+ <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+</nav></div></header>
+
+<main>
+<section id="home"><div class="container hero">
+ <div class="reveal">
+  <div class="hello">Hello, I'm</div>
+  <h1 class="grad">Maung Chin Hen</h1>
+  <h3><span id="typed">Deputy Manager, Masco Group</span></h3>
+  <p class="tag">To secure a leadership role as an IT Manager of Technology in a reputable organization, where I can utilize my technical skills and experience to drive business growth and innovation and to develop expertise in a specific area of technology such as data analytics, virtualization, cloud computing, or cybersecurity.</p>
+  <div class="hero-btns"><a href="#contact" class="btn btn-primary">Hire Me</a><a href="#projects" class="btn btn-outline">View Projects</a></div>
+  <div class="socials" id="heroSocials"></div>
+  <div class="stats">
+   <div class="stat tint" style="--c:#f43f5e"><b data-n="15" data-s="+">15+</b><span>Years in IT</span></div>
+   <div class="stat tint" style="--c:#0ea5e9"><b data-n="5">5</b><span>Roles at Masco Group</span></div>
+   <div class="stat tint" style="--c:#10b981"><b data-n="7">7</b><span>Certifications &amp; courses</span></div>
+   <div class="stat tint" style="--c:#8b5cf6"><b data-n="2">2</b><span>Major migrations</span></div>
+  </div>
+ </div>
+ <div class="hero-img"><div class="avatar"><img src="photo.jpg" alt="Maung Chin Hen"></div></div>
+</div></section>
+
+<section id="about"><div class="container">
+ <div class="sec-head reveal"><h2>About Me</h2><div class="bar"></div></div>
+ <div class="about">
+  <div class="reveal">
+   <p>Hello! I am a dedicated and experienced professional in the field of IT and network security. I have gained valuable experience in two key areas: data center migration and FortiGate firewall migration.</p>
+   <p>These experiences have significantly contributed to my professional growth, equipping me with a robust understanding of data center operations and network security. I am eager to leverage these skills in future projects and continue my learning journey in the IT field.</p>
+   <div class="info-list" id="infoList"></div>
+   <h4 style="margin:22px 0 12px">Areas of Interest</h4>
+   <div class="chips" id="interests"></div>
+  </div>
+  <div class="reveal" id="coreSkills"><h3 class="col-title"><i><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>Core Skills</h3></div>
+ </div>
+</div></section>
+
+<section id="experience"><div class="container">
+ <div class="sec-head reveal"><h2>Resume</h2><p>My professional journey &amp; education</p><div class="bar"></div></div>
+ <div class="two-col">
+  <div><h3 class="col-title reveal"><i><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></i>Experience</h3><div class="timeline" id="exp"></div></div>
+  <div><h3 class="col-title reveal"><i><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i>Education</h3><div class="timeline" id="edu"></div></div>
+ </div>
+</div></section>
+
+<section id="services"><div class="container">
+ <div class="sec-head reveal"><h2>What I Do</h2><p>Services &amp; solutions I deliver</p><div class="bar"></div></div>
+ <div class="grid" id="svc"></div>
+</div></section>
+
+<section id="projects"><div class="container">
+ <div class="sec-head reveal"><h2>Projects</h2><p>Infrastructure work I have planned, built and run</p><div class="bar"></div></div>
+ <div class="filters reveal" id="filters"></div>
+ <div class="grid" id="projGrid"></div>
+</div></section>
+
+<section id="skills"><div class="container">
+ <div class="sec-head reveal"><h2>Skills At a Glance</h2><div class="bar"></div></div>
+ <div class="grid" id="skGrid"></div>
+</div></section>
+
+<section id="achievements"><div class="container">
+ <div class="sec-head reveal"><h2>Achievements &amp; Training</h2><div class="bar"></div></div>
+ <div class="two-col">
+  <div><h3 class="col-title reveal"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg></i>Certifications</h3><div class="stack" id="certs"></div></div>
+  <div><h3 class="col-title reveal"><i><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/></svg></i>Highlights</h3><div class="stack" id="hl"></div></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="container">
+ <div class="sec-head reveal"><h2>Frequently Asked Questions</h2><div class="bar"></div></div>
+ <div class="faq" id="faqList"></div>
+</div></section>
+
+<section id="contact"><div class="container">
+ <div class="sec-head reveal"><h2>Contact Me</h2><p>Open to a top-level IT role — let's talk</p><div class="bar"></div></div>
+ <div class="contact">
+  <div class="c-info" id="cInfo"></div>
+  <form class="card tint reveal" id="cform" style="--c:#7c6cf2" novalidate>
+   <div class="row"><div><label for="fn">Your name</label><input id="fn" name="name" required autocomplete="name"></div><div><label for="fe">Your email</label><input id="fe" name="email" type="email" required autocomplete="email"></div></div>
+   <label for="fs">Subject</label><input id="fs" name="subject">
+   <label for="fm">Message</label><textarea id="fm" name="message" required></textarea>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">Send Message</button><button class="btn btn-outline" type="reset">Clear</button></div>
+   <div class="form-msg" id="formMsg" role="status"></div>
+  </form>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="container"><div class="socials" id="footSocials"></div><p>© 2026 Maung Chin Hen · Deputy Manager, Masco Group</p></div></footer>
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+{
+const P=['#f43f5e','#0ea5e9','#10b981','#8b5cf6','#f59e0b','#2563eb'];
+const I={
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+ phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+ pin:'<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
+ cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/>',
+ layers:'<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/>',
+ db:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ net:'<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/>',
+ move:'<path d="M4 7h13l-3-3M20 17H7l3 3"/>',
+ fire:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/>',
+ award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/>',
+ code:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
+ users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+ star:'<path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/>'
+};
+const svg=(n,c='')=>`<svg viewBox="0 0 24 24" class="${c}">${I[n]}</svg>`;
+const $=id=>document.getElementById(id);
+
+const soc=[["Email","mailto:maungchin@gmail.com","mail"],["Phone","tel:+8801675712362","phone"],["Dhaka, Bangladesh","#contact","pin"]];
+const socH=soc.map(s=>`<a href="${s[1]}" title="${s[0]}" aria-label="${s[0]}">${svg(s[2])}</a>`).join('');
+$('heroSocials').innerHTML=socH;$('footSocials').innerHTML=socH;
+
+$('infoList').innerHTML=[["pin","Dhaka, Bangladesh · currently in Gazipur"],["mail",'<a href="mailto:maungchin@gmail.com">maungchin@gmail.com</a>'],["phone",'<a href="tel:+8801675712362">+880 1675-712362</a> · <a href="tel:+8801924107400">+880 1924-107400</a>']].map(x=>`<div>${svg(x[0])}<span>${x[1]}</span></div>`).join('');
+$('interests').innerHTML=["Data Analytics","Virtualization","Cloud Computing","Cybersecurity"].map((x,i)=>`<span class="chip" style="--c:${P[i]}">${x}</span>`).join('');
+$('coreSkills').insertAdjacentHTML('beforeend',[["Network Proficiency",100],["Server Administration",100],["Problem Solving",100],["Analysis",100],["Web Development",60]].map((s,i)=>`<div class="skill" style="--c:${P[i]}"><div class="top"><span>${s[0]}</span><small>${s[1]}%</small></div><div class="track"><div class="fill" data-w="${s[1]}"></div></div></div>`).join('')+'<p style="font-size:13px;color:var(--muted);margin-top:6px">Self-rated levels, as listed on my CV.</p>');
+
+const exp=[
+ {r:"Deputy Manager",w:"2025 – Present",now:1,p:["Provide leadership and decision-making for the team, fostering a collaborative and productive work environment","ERP design and implementation to support organisational processes and system effectiveness","Manage MS Windows Server 2022 — Active Directory Domain Services, Group Policy and DNS","Maintain Microsoft 365 and Microsoft Azure, and run an Exchange hybrid environment with Microsoft 365","Administer Distributed File System (DFS) for file sharing and storage across the organisation","Virtualization administration: VMware ESXi hosts, vCenter and Hyper-V","Regular backups of AD DS and file servers (bare metal) with robust data protection","Maintain Dell Unity SAN storage and manage Kaspersky Security Center","Manage FortiGate firewall — policies and objects, security profiles, traffic shaping, web and application control, SD-WAN VPN","Active Directory support: user accounts, permissions and security settings","Plan, prepare and execute the company's IT budget","Coordinate with service providers for timely issue resolution and vendor management"]},
+ {r:"Assistant Manager",w:"2023 – 2024",p:["Managed MS Windows Server 2022 — AD DS, Group Policy, DNS and DFS","Maintained Office 365 and Microsoft Azure","Virtualization administration across VMware ESXi hosts, vCenter and Hyper-V","Regular bare-metal backups of AD DS and file servers","Maintained Dell Unity SAN storage and Kaspersky Security Center","Managed FortiGate, IPT server (IP telephony), MikroTik and Cisco devices; troubleshot bandwidth, routing, switching and VLAN issues"]},
+ {r:"Sr. Executive",w:"Mar 2017 – 2023",p:["Maintained MS Windows Server 2012 R2 — AD DS, Group Policy and DNS","Managed Office 365 and Microsoft Azure","Administered DFS on Windows Server 2012 R2","Regular bare-metal backups of AD DS and file servers","Administered FortiGate firewall — policies, security profiles, traffic shaping, web and application control, VPN","Configured MikroTik and Cisco routers, switches and wireless APs; supported VLAN, DHCP, IPT server, IP surveillance (NVR, HVR) and Kaspersky"]},
+ {r:"Executive",w:"Mar 2013 – Feb 2017",p:["Managed and maintained IT equipment for optimal performance","Troubleshot computer issues quickly to minimise downtime","Installed and configured PCs, operating systems, printers, scanners and other hardware","Installed and updated software applications","Oversaw hardware, software and network upgrades, installations and relocations","Coordinated maintenance to keep IT infrastructure reliable"]},
+ {r:"Jr. Executive",w:"Mar 2011 – Feb 2013",p:["Provided technical support to users, resolving day-to-day system issues","Helped users troubleshoot technical problems to keep business running","Delivered frontline support with effective issue identification and resolution"]}
+];
+$('exp').innerHTML=exp.map((e,i)=>`<div class="t-item tint reveal${e.now?' now':''}" style="--c:${P[i%6]}"><span class="period">${e.w}</span><h4>${e.r}</h4><div class="sub">Masco Group · Dhaka</div><ul>${e.p.map((x,j)=>`<li${j>3?' class="x"':''}>${x}</li>`).join('')}</ul>${e.p.length>4?`<button class="more" aria-expanded="false">Show all ${e.p.length}</button>`:''}</div>`).join('');
+
+const edu=[["Bachelor of Science (CSE)","Atish Dipankar University of Science & Technology","2012 – 2015","CGPA 3.05 out of 4"],["Diploma in Engineering (Computer Science)","Cox's Bazar Polytechnic Institute","2006 – 2010","CGPA 3.00 out of 4"],["Secondary School Certificate (Business Studies)","Cox's Bazar Govt. High School","2000 – 2006","CGPA 3.38 out of 5"]];
+$('edu').innerHTML=edu.map((e,i)=>`<div class="t-item tint reveal" style="--c:${P[(i+3)%6]}"><span class="period">${e[2]}</span><h4>${e[0]}</h4><div class="sub">${e[1]}</div><div class="res">${e[3]}</div></div>`).join('');
+
+const svc=[
+ ["shield","Network Security","FortiGate firewall policies, security profiles, web and application control, SD-WAN and IPsec VPN, plus Kaspersky endpoint protection."],
+ ["server","Server & Identity Management","Windows Server 2022, Active Directory, Group Policy, DNS, DHCP and DFS — accounts, permissions and secure access."],
+ ["cloud","Cloud & Microsoft 365","Microsoft 365, Azure and Exchange hybrid environments for productivity, collaboration and scale."],
+ ["layers","Virtualization","VMware ESXi, vCenter and Hyper-V administration for optimal performance and resource use."],
+ ["db","Storage, Backup & Recovery","Dell Unity SAN storage and regular bare-metal backups of AD DS and file servers for disaster-recovery readiness."],
+ ["chart","IT Management & ERP","IT budget planning, vendor coordination, ERP design and implementation, and leading the IT team."]
+];
+$('svc').innerHTML=svc.map((s,i)=>`<div class="card tint reveal" style="--c:${P[i%6]}"><div class="ic">${svg(s[0])}</div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join('');
+
+const proj=[
+ {t:"Data Center Migration",c:"Infrastructure",y:"2022",i:"move",tools:"Virtualization, servers, storage",d:"End-to-end migration of Masco Group's data center.",p:["Detailed plan covering downtime, data integrity and contingencies","Data migrated with minimal downtime and integrity kept throughout","Performance monitored and operations optimised after the move"]},
+ {t:"FortiGate Firewall Migration",c:"Security",y:"2023",i:"fire",tools:"FortiGate",d:"Migrated the organisation's firewalls with minimal disruption to network services.",p:["Existing configuration assessed and migration plan prepared","Plan executed with minimal disruption","Every security policy and setting verified after cut-over"]},
+ {t:"ERP Design & Implementation",c:"Business Systems",y:"2025",i:"chart",tools:"ERP",d:"Designing and implementing the company ERP to support organisational processes and system effectiveness."},
+ {t:"Exchange Hybrid with Microsoft 365",c:"Cloud",i:"cloud",tools:"Exchange, Microsoft 365, Azure",d:"Running an Exchange hybrid environment with Microsoft 365 for productivity, collaboration and scalability."},
+ {t:"Virtualization Platform",c:"Infrastructure",i:"layers",tools:"VMware ESXi, vCenter, Hyper-V",d:"Administering the organisation's virtual infrastructure for optimal performance and resource utilisation."},
+ {t:"Backup & Storage",c:"Infrastructure",i:"db",tools:"Dell Unity SAN, bare-metal backup",d:"Regular bare-metal backups of AD DS and file servers, backed by Dell Unity SAN storage."}
+];
+const cats=["All",...new Set(proj.map(p=>p.c))];
+$('filters').innerHTML=cats.map((c,i)=>`<button class="${i?'':'active'}" data-cat="${c}">${c}</button>`).join('');
+$('projGrid').innerHTML=proj.map((p,i)=>`<div class="card proj tint reveal" data-cat="${p.c}" style="--c:${P[i%6]};padding:0"><div class="thumb">${svg(p.i,'big')}${p.y?`<span class="yr">${p.y}</span>`:''}</div><div class="body"><span class="cat">${p.c}</span><h4>${p.t}</h4><div class="tools"><b>Tools:</b> ${p.tools}</div><p>${p.d}</p>${p.p?`<ul>${p.p.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></div>`).join('');
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.querySelectorAll('#projGrid .proj').forEach(p=>{const ok=b.dataset.cat==='All'||p.dataset.cat===b.dataset.cat;p.style.display=ok?'':'none';if(ok)p.classList.add('in')});
+}));
+
+const sk=[
+ ["net","Network Proficiency",["VLAN, trunking & STP","OSI model","Ethernet & TCP/IP","Cisco","MikroTik","Wireless APs","Routing & switching","IP telephony"],"Creating and configuring switches with VLAN, VLAN trunking and STP."],
+ ["server","Server Administration",["Windows Server 2022 / 2012 R2","Active Directory","Group Policy","DNS","DHCP","DFS","Exchange","SharePoint","WSUS"]],
+ ["shield","Network Security",["FortiGate","SD-WAN & IPsec VPN","Security profiles","Web & app control","Traffic shaping","Kaspersky Security Center","Ethical hacking"]],
+ ["cloud","Cloud & Virtualization",["Microsoft 365","Microsoft Azure","Exchange hybrid","VMware ESXi","vCenter","Hyper-V"]],
+ ["db","Storage & Backup",["Dell Unity SAN","Backup & restore","Bare-metal backup","IP surveillance (NVR, HVR)"]],
+ ["code","Analysis, Management & Web",["ERP design","Systems analysis","Problem solving","IT budgeting","Vendor management","Team leadership","HTML, CSS, Bootstrap, JavaScript"],"Designs and implements information systems that optimise organisational efficiency."]
+];
+$('skGrid').innerHTML=sk.map((g,i)=>`<div class="card skill-group tint reveal" style="--c:${P[i%6]}"><h4><span class="ic">${svg(g[0])}</span>${g[1]}</h4><div class="chips">${g[2].map(x=>`<span class="chip">${x}</span>`).join('')}</div>${g[3]?`<p>${g[3]}</p>`:''}</div>`).join('');
+
+const certs=[
+ ["Certified Ethical Hacking","Creative IT Institute · 105 hours · Aug 2022 – Feb 2023","Scanning networks, social engineering, cryptography, vulnerability analysis, sniffing, system hacking, malware threats, DoS, IDS, firewalls and honeypots."],
+ ["Fortinet NSE 4 — Network Security Essential","AIUB · 84 hours · Dec 2020 – Feb 2021","Advanced routing, transparent mode, redundant infrastructure, site-to-site IPsec VPN, SSO, web filter, application control, web proxy and diagnostics."],
+ ["Cisco Certified Network Associate (CCNA)","AIUB · 84 hours · Nov 2019 – Feb 2020","Network fundamentals, LAN, VLAN, switching, routing, WAN, infrastructure services, security and management."],
+ ["Microsoft Certified Solutions Associate (MCSA)","Cloud System Ltd · 84 hours · Jul – Nov 2018 · Windows Server 2016","Domain controllers, AD DS, Group Policy, AD RMS, DHCP, DNS, file server, WDS, WSUS, Hyper-V, high availability, NLB."],
+ ["Google Power Searching","Online course"],
+ ["A+ Course of Hardware","New Horizons · Sep – Nov 2009","Core hardware and operating systems."],
+ ["Office Management","NIIT","MS Word, Excel and PowerPoint."]
+ ];
+$('certs').innerHTML=certs.map((c,i)=>`<div class="card list-card tint reveal" style="--c:${P[i%6]}"><div class="ic">${svg('award')}</div><div><h4>${c[0]}</h4><small>${c[1]}</small>${c[2]?`<p>${c[2]}</p>`:''}</div></div>`).join('');
+const hl=[
+ ["move","Led data center migration","2022 · minimal downtime, data integrity kept"],
+ ["fire","Led FortiGate firewall migration","2023 · all policies verified after cut-over"],
+ ["star","Promoted through 5 designations","Jr. Executive (2011) to Deputy Manager (2025)"],
+ ["users","Leading the IT team","Decision-making, IT budget and vendor management"],
+ ["chart","ERP design & implementation","Supporting organisational processes"]
+];
+$('hl').innerHTML=hl.map((h,i)=>`<div class="card list-card tint reveal" style="--c:${P[(i+2)%6]}"><div class="ic">${svg(h[0])}</div><div><h4>${h[1]}</h4><small>${h[2]}</small></div></div>`).join('');
+
+const faq=[
+ ["What kind of role are you looking for?","A top-level IT role, such as IT Manager — full time. Preferred fields are IT / Telecommunication and Education / Training."],
+ ["Where can you work?","Anywhere in Bangladesh. I am based in Dhaka and currently live in Gazipur."],
+ ["What are your main areas of expertise?","Network security (FortiGate), Windows Server and Active Directory, Microsoft 365 and Azure, VMware and Hyper-V virtualization, SAN storage and backup."],
+ ["Which certifications do you hold?","Certified Ethical Hacking, Fortinet NSE 4, Cisco CCNA, Microsoft MCSA (Windows Server 2016) and Google Power Searching, plus A+ Hardware and Office Management courses."],
+ ["How can I reach you?","Email maungchin@gmail.com or call +880 1675-712362 — or use the form below."]
+];
+$('faqList').innerHTML=faq.map((f,i)=>`<div class="faq-item tint reveal" style="--c:${P[i%6]}"><button class="faq-q" aria-expanded="false"><span>${i+1}. ${f[0]}</span><span>+</span></button><div class="faq-a">${f[1]}</div></div>`).join('');
+document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{const o=q.parentElement.classList.toggle('open');q.setAttribute('aria-expanded',o)}));
+
+$('cInfo').innerHTML=[["pin","Address","Dhaka, Bangladesh (currently Gazipur)"],["phone","Phone",'<a href="tel:+8801675712362">+880 1675-712362</a><br><a href="tel:+8801924107400">+880 1924-107400</a>'],["mail","Email",'<a href="mailto:maungchin@gmail.com">maungchin@gmail.com</a>']].map((c,i)=>`<div class="card tint reveal" style="--c:${P[i+1]}"><div class="ic">${svg(c[0])}</div><div><small>${c[1]}</small><b>${c[2]}</b></div></div>`).join('');
+
+const f=$('cform'),msg=$('formMsg');
+f.addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(f);
+ if(!d.get('name')||!d.get('email')||!d.get('message')){msg.textContent='Please fill in your name, email and message.';return}
+ const body=`Name: ${d.get('name')}\nEmail: ${d.get('email')}\n\n${d.get('message')}`;
+ const href=`mailto:maungchin@gmail.com?subject=${encodeURIComponent(d.get('subject')||'Portfolio contact')}&body=${encodeURIComponent(body)}`;
+ msg.innerHTML=`Your email app should open with this message ready to send. If it doesn't, <a href="${href.replace(/"/g,'&quot;')}">click here</a> or email <b>maungchin@gmail.com</b> directly.`;
+ try{location.href=href}catch(err){}
+});
+f.addEventListener('reset',()=>msg.textContent='');
+
+document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.t-item');const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Show all '+t.querySelectorAll('li').length}));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-n]').forEach(el=>{if(reduce)return;const n=+el.dataset.n,suf=el.dataset.s||'';let s0=null;el.textContent='0';
+ const step=ts=>{s0??=ts;const k=Math.min((ts-s0)/1300,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(k===1?suf:'');if(k<1)requestAnimationFrame(step)};setTimeout(()=>requestAnimationFrame(step),500)});
+const ty=$('typed');if(!reduce){const full=ty.textContent;ty.textContent='';let c=0;const tick=()=>{ty.textContent=full.slice(0,++c);if(c<full.length)setTimeout(tick,70)};setTimeout(tick,600)}
+
+const header=$('header'),toTop=$('toTop'),links=[...document.querySelectorAll('.nav-links a')],nav=$('navLinks'),burger=$('burger');
+const onScroll=()=>{header.classList.toggle('scrolled',scrollY>30);toTop.classList.toggle('show',scrollY>500);let cur='home';document.querySelectorAll('main section').forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.addEventListener('click',()=>scrollTo({top:0}));
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+links.forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.fill').forEach(x=>x.style.width=x.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
